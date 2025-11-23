@@ -1,0 +1,680 @@
+# 2 задание
+from itertools import *
+
+
+def f(x, y, w, z):
+    return (x == (not y)) <= ((x and w) == z)
+
+
+for a1, a2, a3, a4, a5 in product([0, 1], repeat=5):
+    table = [(1, 1, a1, a2), (1, 1, a3, 1), (a4, 1, 1, a5)]
+    if len(table) == len(set(table)):
+        for p in permutations('xywz'):
+            if [f(**dict(zip(p, r))) for r in table] == [0, 0, 0]:
+                print(p)
+############################
+# 15(отрезки)
+from itertools import *
+
+
+def f(x):
+    b = 10 <= x <= 15
+    c = 18 <= x <= 40
+    a = a1 <= x <= a2
+    return  # логическое выражение
+
+
+ox = [i / 4 for i in range(10 * 4, 40 * 4 + 1)]
+m = []
+for a1, a2 in combinations(ox, 2):
+    if all(f(x) for x in ox):
+        m.append(a2 - a1)
+print(min(m))
+
+
+# 15(обычное)
+def f(x, y):
+    return ((x - 3 * y) < a) or (y > 400) or (x > 56)
+
+
+for a in range(0, 1000):
+    if all(f(x, y) for x in range(1, 1000) for y in range(1, 1000)):
+        print(a)
+        break
+############################
+# 16 задание
+from sys import *
+
+setrecursionlimit(10000)
+
+
+def f(n):
+    if n <= 2:
+        return 1
+    if n > 2:
+        return n * f(n - 2)
+
+
+print(f(5000) / f(4994))
+#############################
+# 17 задание
+a = [int(x) for x in open('17-243.txt')]
+
+S = sum([int(i) for x in a if x % 49 == 0 for i in str(x)])
+ans = []
+for i in range(len(a) - 1):
+    if (a[i] > S and (not a[i + 1] > S) and a[i + 1] % 10 == 7) or \
+            (a[i + 1] > S and (not a[i] > S) and a[i] % 10 == 7):
+        ans.append(a[i] + a[i + 1])
+print(len(ans), min(ans))
+
+
+############################
+# 19-21 задание
+def f(a, b, m):
+    if a + b >= 231:
+        return m % 2 == 0
+    if m == 0:
+        return 0
+    h = [f(a + 2, b, m - 1), f(a * 2, b, m - 1), f(a, b + 2, m - 1), f(a, b * 2, m - 1)]
+    return any(h) if (m - 1) % 2 == 0 else all(h)
+
+
+print('19)', [s for s in range(1, 214) if f(17, s, 2)])  # all->any
+print('20)', [s for s in range(1, 214) if not f(17, s, 1) and f(17, s, 3)])
+print('21)', [s for s in range(1, 214) if not f(17, s, 2) and f(17, s, 4)])
+############################
+# 23 задание
+from functools import *
+
+
+@lru_cache(None)
+def f(c, e):
+    if c > e:
+        return 0
+    if c == e:
+        return 1
+    if c < e:
+        return f(c + 1, e) + f(2 * c, e) + f(2 * c + 1, e)
+
+
+print(f(4, 218))
+
+
+#############################
+# 25(делители)
+def f(x):
+    d = set()
+    for i in range(1, int(x ** 0.5) + 1):
+        if x % i == 0:
+            d.add(i)
+            d.add(x // i)
+    return sorted(d)
+
+
+for x in range(244143, 367821 + 1):
+    d = f(x)
+    # эта часть кода меняется    if int(x**0.5)**2 == x:
+    if len(d) == 5:
+        print(d[3], d[4])
+
+# 25(маски)
+from fnmatch import *
+
+# range меняется в зависимости от условия#шаг это делимость
+for i in range(0, 10 ** 10, 1):
+    if fnmatch(str(i), '12673788?*'):
+        print(i)
+#############################
+# 27 задание
+f = open('7584a.txt')
+f.readline()
+# если первая строчка x,y
+data = [list(map(float, x.replace(',', '.').split())) for x in a]
+print(len(data))
+
+
+def dist(p1, p2):
+    x1, y1, x2, y2 = *p1, *p2
+    return ((x1 - x2) ** 2 + (y1 - y2) ** 2) ** 0.5
+
+
+def getCluster(p0):
+    cluster = [p for p in data if dist(p0, p) < 1]
+    if len(cluster) > 0:
+        for p in cluster: 
+            data.remove(p)
+        next_cluster = [getCluster(p) for p in cluster]
+        cluster = cluster + sum(next_cluster, [])
+    return cluster
+
+
+clusters = []
+while len(data) > 0:
+    p0 = data.pop()
+    cluster = [p0] + getCluster(p0)
+    print(len(cluster))
+    clusters.append(cluster)
+
+clusters = [kl for kl in clusters if len(kl) > 10]
+
+K = len(clusters)
+
+
+def center(kl):
+    m = []
+    for p in kl:
+        sm = sum(dist(p, p1) * p1[2] for p1 in kl)
+        m.append([sm, p])
+    return min(m)[1]
+
+
+centroid = [center(kl) for kl in clusters]
+print(centroid)
+
+px = sum(x for x, y in centroid) / K
+py = sum(y for x, y in centroid) / K
+print(int(px * 100000), int(py * 100000))
+########################################################
+# еще несколько вариантов
+
+# 2
+from itertools import *
+
+
+def f(x, y, w, z):
+    return  # в зависимости от условия
+
+
+for a1, a2, a3, a4 in product([0, 1], repeat=4):
+    # в зависимости от условия
+    t = [(1, 1, 1, a1), (1, 1, 1, a2), (1, a3, a4, 1)]
+    if len(t) == len(set(t)):
+        for p in permutations('xywz'):
+            if [f(**dict(zip(p, r))) for r in t] == [1, 1, 1]:
+                print(*p, sep='')
+
+
+# 19-21
+def f(a, b, m):
+    if a + b >= 231: 
+        return m % 2 == 0
+    if m == 0: 
+        return 0
+    h = [f(a + 2, b, m - 1), f(a * 2, b, m - 1), f(a, b + 2, m - 1), f(a, b * 2, m - 1)]
+    return any(h) if (m - 1) % 2 == 0 else all(h)
+
+
+print('19)', [s for s in range(1, 214) if
+              f(17, s, 2)])  # all->anyprint('20)',[s for s in range(1,214) if not f(17,s,1) and f(17,s,3)])
+print('21)', [s for s in range(1, 214) if not f(17, s, 2) and f(17, s, 4)])
+
+# 2 задание////////////////////////////////////////////
+from itertools import *
+def f(x, y, w, z):
+    return (x == (not y)) <= ((x and w) == z)
+for a1, a2, a3, a4, a5 in product([0, 1], repeat=5):
+    table = [(1, 1, a1, a2), (1, 1, a3, 1), (a4, 1, 1, a5)]
+    if len(table) == len(set(table)):
+        for p in permutations('xywz'):
+            if [f(**dict(zip(p, r))) for r in table] == [0, 0, 0]:
+                print(p)
+
+11/////////////////////////////////////
+из 15 символов
+
+На кодирование одного символа из 12-⁠буквенного алфавита требуется 4 бита. 
+Тогда на один пароль необходимо 4*15 = 60 бит. Минимальное количество байт, вмещающее 60 бит, 
+ — 8. Итого на одного пользователя необходимо 8+12(доп инфа)20 байт. А на 50 пользователей нужно 20*50 байт.
+
+
+# 13 /////////////////////////////////////
+подсчет количества адресов в сети
+from ipaddress import *
+
+net = ip_network('192.168.5.22/255.255.255.248', 0)
+print(net)
+print(int(ip_address('192.168.5.22')) - int(ip_address('192.168.5.16')))
+# определение адреса сети
+from ipaddress import *
+net = ip_network('224.37.249.32/255.255.224.0', 0)
+print(net)
+# определние маски
+from ipaddress import ip_network, IPv4Address
+
+
+def normalize(n):  # Функция для получения из двоичного числа маску
+    return str(IPv4Address(int(n.ljust(32, "0"), 2)))
+
+
+for mask in range(32):  # Перебираем маски, если подходит, то выводим третий слева байт
+    net = ip_network(f"224.128.112.142/{mask}", strict=False)
+
+    if str(net.network_address) == "224.128.64.0":
+        mask = normalize("1" * mask)
+        print(mask.split(".")[2])
+
+14///////////////////////////////////////////////////
+
+result_search = []
+for x in '0123456789AB':
+    for y in '0123456789AB':
+        t = int(x + '231' + y, 12) + int('78' + x + '98' + y, 14)
+        if t % 99 == 0:
+            result_search.append(t)
+if result_search:         
+    print(min(result_search) // 99)
+
+15/////////////////////////////////////////////////////
+
+for A in range(0, 1000):
+    flag = True
+    for x in range(1000):
+        f = (x & 29 != 0) <= ((x & 17 == 0) <= (x & A != 0))
+        if not(f):
+            flag = False
+            break
+    if flag:
+        print(A)
+        break
+
+
+# 15(обычное)
+def f(x, y):
+    return ((x - 3 * y) < a) or (y > 400) or (x > 56)
+
+
+for a in range(0, 1000):
+    if all(f(x, y) for x in range(1, 1000) for y in range(1, 1000)):
+        print(a)
+        break
+
+15
+p=[int(i) for i in range(10,30)]
+q=[int(i) for i in range(13,19)]
+a=[int(i) for i in range(10,30)]
+for x in range(1,100):
+    if not(((x in a)<=(x in p)) or(x in q)):
+        a.remove(x)
+print(len(a)-1)
+
+16/////////////////////////////////////////////////////
+
+# 16 задание
+from sys import *
+
+setrecursionlimit(10000)
+
+
+def f(n):
+    if n <= 2:
+        return 1
+    if n > 2:
+        return n * f(n - 2)
+
+
+print(f(5000) / f(4994))
+
+16*****
+
+from functools import *
+import sys
+
+sys.setrecursionlimit(10**6)
+@lru_cache(None)
+
+def F(n):
+    if n < 7:
+        return 7
+    else:
+        return 2 * n + F(n - 1)
+for i in range(10000000000000000000):
+    f(i)
+print(F(2024) - F(2022))
+
+
+17//////////////////////////////////////////////////////
+
+# 17 задание
+a = [int(x) for x in open('17-243.txt')]
+
+S = sum([int(i) for x in a if x % 49 == 0 for i in str(x)])
+ans = []
+for i in range(len(a) - 1):
+    if (a[i] > S and (not a[i + 1] > S) and a[i + 1] % 10 == 7) or \
+            (a[i + 1] > S and (not a[i] > S) and a[i] % 10 == 7):
+        ans.append(a[i] + a[i + 1])
+print(len(ans), min(ans))
+
+17
+M = [int(x) for x in open('17.txt')]
+R = []
+for i in range(0, len(M)):
+    for j in range(i+1, len(M)):
+        x, y = M[i], M[j]
+        if (x - y) % 2 == 0:
+            if x % 31 == 0 or y % 31 == 0:
+                R.append(x + y)
+print(len(R), max(R))
+
+
+19-21//////////////////////////////////////////////////////////
+
+def f(a, b, m):
+    if a + b >= 231:
+        return m % 2 == 0
+    if m == 0:
+        return 0
+    h = [f(a + 2, b, m - 1), f(a * 2, b, m - 1), f(a, b + 2, m - 1), f(a, b * 2, m - 1)]
+    return any(h) if (m - 1) % 2 == 0 else all(h)
+
+
+print('19)', [s for s in range(1, 214) if f(17, s, 2)])  # all->any
+print('20)', [s for s in range(1, 214) if not f(17, s, 1) and f(17, s, 3)])
+print('21)', [s for s in range(1, 214) if not f(17, s, 2) and f(17, s, 4)])
+
+19
+from functools import lru_cache
+@lru_cache(None)
+def f(a, b):
+    if (a + b) <= 75:
+        return 0 
+
+    moves = []
+    if a - 2 >= 0: # Если количество камней не станет отрицательным
+        moves.append(f(a - 3, b)) # Производим операцию
+    if b - 2 >= 0: # Если количество камней не станет отрицательным
+        moves.append(f(a, b - 3)) # Производим операцию
+    if a > 0: # Если куча положительна и не пуста
+        moves.append(f(a // 5, b)) # Производим операцию
+    if b > 0: # Если куча положительна и не пуста
+        moves.append(f(a, b // 5)) # Производим операцию
+    petya_win = [i for i in moves if i <= 0]
+    if petya_win: # Если в данной позиции есть выигрыш Пети
+        return -max(petya_win) + 1
+    return -max(moves) # Если в данной позиции выигрыш Вани
+
+
+for i in range(50, 101): # Перебираем возможные значения
+    if f(100, i) == 1: # Если Петя победил первым ходом
+        print(i)
+        break
+
+19
+# lru_cache позволит сэкономить ресурсы компьютера.
+# Функция будет сохранять прошлые значения функций, а значит не придётся считать из заново.
+from functools import lru_cache
+@lru_cache(None)
+def game(first_heap): # Функция игры
+    if first_heap <= 11: # Если камней в куче стало меньше 12
+        return 0 # Прекращаем игру
+    moves = [game(first_heap-1),game(first_heap-3)] # Прописываем ходы, возможные в партии
+    pupsen_win = [i for i in moves if i <= 0]
+    if pupsen_win: # Проверяем, есть ли выигрыш Пупсеня в данной позиции
+        return -max(pupsen_win) + 1
+    else: # Если в данной позиции выигрыш Вупсеня
+        return -max(moves)
+
+for i in range(12,100):
+    # Если в данной позиции Вупсень выиграл после неудачного хода Пупсеня
+    if game(i-1) == 1 or game(i-3) == 1:
+        print(i)
+
+
+
+20//////////////
+# lru_cache позволит сэкономить ресурсы компьютера.
+# Функция будет сохранять прошлые значения функций, а значит не придётся считать из заново.
+from functools import lru_cache
+@lru_cache(None)
+def game(first_heap): # Функция игры
+    if first_heap <= 11: # Если камней в куче стало меньше 12
+        return 0 # Прекращаем игру
+    moves = [game(first_heap-1),game(first_heap-3)] # Прописываем ходы, возможные в партии
+    pupsen_win = [i for i in moves if i <= 0]
+    if pupsen_win: # Проверяем, есть ли выигрыш Пупсеня в данной позиции
+        return -max(pupsen_win) + 1
+    else: # Если в данной позиции выигрыш Вупсеня
+        return -max(moves)
+
+for i in range(12,100):
+    # Если в данной позиции Пупсень выиграл вторым ходом
+    if game(i) == 2:
+        print(i)
+
+21
+# lru_cache позволит сэкономить ресурсы компьютера.
+# Функция будет сохранять прошлые значения функций, а значит не придётся считать из заново.
+from functools import lru_cache
+@lru_cache(None)
+def game(first_heap): # Функция игры
+    if first_heap <= 11: # Если камней в куче стало меньше 12
+        return 0 # Прекращаем игру
+    moves = [game(first_heap-1),game(first_heap-3)] # Прописываем ходы, возможные в партии
+    pupsen_win = [i for i in moves if i <= 0]
+    if pupsen_win: # Проверяем, есть ли выигрыш Пупсеня в данной позиции
+        return -max(pupsen_win) + 1
+    else: # Если в данной позиции выигрыш Вупсеня
+        return -max(moves)
+
+for i in range(12,100):
+    # Если в данной позиции Вупсень выиграл вторым ходом
+    if game(i) == -2:
+        print(i)
+23////////////////////////////////////
+from functools import *
+
+
+@lru_cache(None)
+def f(c, e):
+    if c > e:
+        return 0
+    if c == e:
+        return 1
+    if c < e:
+        return f(c + 1, e) + f(2 * c, e) + f(2 * c + 1, e)
+
+def f(x, y):
+    if x > y or x == 28 or x == 31:  # Если число стало больше нужного или 28 или 31
+        return 0
+    if x == y: # Если дошли до нужного числа
+        return 1
+    return f(x + 1, y) + f(x + 3, y) + f(x + 5, y) + f(x * 2, y) # Количество путей до текущего числа
+
+print(f(1, 13) * f(13, 25) * f(25, 32)) # Найдем ответ по условию задачи
+
+25////////////////////////////////////////////////////////////
+# 25(делители)
+def f(x):
+    d = set()
+    for i in range(1, int(x ** 0.5) + 1):
+        if x % i == 0:
+            d.add(i)
+            d.add(x // i)
+    return sorted(d)
+
+
+for x in range(244143, 367821 + 1):
+    d = f(x)
+    # эта часть кода меняется    if int(x**0.5)**2 == x:
+    if len(d) == 5:
+        print(d[3], d[4])
+
+# 25(маски)
+from fnmatch import *
+
+# range меняется в зависимости от условия#шаг это делимость
+for i in range(0, 10 ** 10, 1):
+    if fnmatch(str(i), '12673788?*'):
+        print(i)
+
+
+27_A
+
+f = open(’27_2_A.txt’)
+n = f.readline()
+clusters = [[] for i in range(3)]
+for i in range(4119):
+    star = list(map(float, f.readline().replace(’,’, ’.’).split()))
+    x,y = star[0],star[1]
+    if y >= x and y >= -x:
+        clusters[0].append(star)
+    elif y >= x and y <= - x:
+        clusters[1].append(star)
+    elif y <= x and y >= -x:
+        clusters[2].append(star)
+
+sum_x = sum_y = tx = ty = 0
+for i in clusters:
+    mn = 100000050000
+    for j in i:
+        x1, y1 = j
+        sm = 0
+        for k in i:
+            x2, y2 = k
+            sm += ((x2-x1)**2 + (y2-y1)**2)**0.5
+        if sm < mn:
+            mn = sm
+            tx, ty = x1, y1
+    sum_x += tx
+    sum_y += ty
+print(int(sum_x / len(clusters) * 250))
+print(int(sum_y / len(clusters) * 250))
+
+27_B
+
+f = open(’27_2_B.txt’)
+n = f.readline()
+clusters = [[] for i in range(4)]
+for i in range(11268):
+    star = list(map(float, f.readline().replace(’,’, ’.’).split()))
+    x,y = star[0],star[1]
+    if y >= 0.5*x and y >= -0.5*x:
+        clusters[0].append(star)
+    elif y >= 0.5*x and y <= -0.5*x:
+        clusters[1].append(star)
+    elif y <= 0.5*x and y >= -0.5*x:
+        clusters[2].append(star)
+    elif y <= 0.5*x and y <= -0.5*x:
+        clusters[3].append(star)
+
+sum_x = sum_y = tx = ty = 0
+for i in clusters:
+    mn = 100000050000
+    for j in i:
+        x1, y1 = j
+        sm = 0
+        for k in i:
+            x2, y2 = k
+            sm += ((x2-x1)**2 + (y2-y1)**2)**0.5
+        if sm < mn:
+            mn = sm
+            tx, ty = x1, y1
+    sum_x += tx
+    sum_y += ty
+print(int(sum_x / len(clusters) * 300))
+print(int(sum_y / len(clusters) * 300))
+
+
+
+# 27 задание
+f = open('7584a.txt')
+f.readline()
+# если первая строчка x,y
+data = [list(map(float, x.replace(',', '.').split())) for x in a]
+print(len(data))
+
+
+def dist(p1, p2):
+    x1, y1, x2, y2 = *p1, *p2
+    return ((x1 - x2) ** 2 + (y1 - y2) ** 2) ** 0.5
+
+
+def getCluster(p0):
+    cluster = [p for p in data if dist(p0, p) < 1]
+    if len(cluster) > 0:
+        for p in cluster:
+            data.remove(p)
+        next_cluster = [getCluster(p) for p in cluster]
+        cluster = cluster + sum(next_cluster, [])
+    return cluster
+
+
+clusters = []
+while len(data) > 0:
+    p0 = data.pop()
+    cluster = [p0] + getCluster(p0)
+    print(len(cluster))
+    clusters.append(cluster)
+
+clusters = [kl for kl in clusters if len(kl) > 10]
+
+K = len(clusters)
+
+
+def center(kl):
+    m = []
+    for p in kl:
+        sm = sum(dist(p, p1) * p1[2] for p1 in kl)
+        m.append([sm, p])
+    return min(m)[1]
+
+
+centroid = [center(kl) for kl in clusters]
+print(centroid)
+
+px = sum(x for x, y in centroid) / K
+py = sum(y for x, y in centroid) / K
+print(int(px * 100000), int(py * 100000))
+
+# 27
+clustersA = [[],[],[]]
+
+clustersB = [[],[],[],[],[]]
+
+for s in open("27A_19747.txt").readlines():
+    x, y = [float(a) for a in s.split()]
+    if x < 5:
+        clustersA[0].append([x, y])
+    elif y > 5:
+        clustersA[1].append([x, y])
+    else:
+        clustersA[2].append([x, y])
+
+for s in open("27B_19747.txt").readlines():
+    x, y = [float(a) for a in s.split()]
+    if x < 10:
+        if y < x:
+            clustersB[0].append([x, y])
+        else:
+            clustersB[1].append([x, y])
+    else:
+        if y < 10:
+            clustersB[2].append([x, y])
+        elif y < x:
+            clustersB[3].append([x, y])
+        else:
+            clustersB[4].append([x, y])
+
+def dist(a, b):
+    x1, y1 = a
+    x2, y2 = b
+    return ((x2-x1) ** 2+(y2-y1) ** 2)**0.5
+
+def center(cl):
+    m = []
+    for p in cl:
+        sm = sum(dist(p, p1) for p1 in cl)
+        m.append([sm, p])
+    return min(m)[1]
+
+centersA = [center(cl) for cl in clustersA]
+centersB = [center(cl) for cl in clustersB]
+
+pxA = sum(x for x, y in centersA)/3*100000
+pyA = sum(y for x, y in centersA)/3*100000
+pxB = sum(x for x, y in centersB)/5*100000
+pyB = sum(y for x, y in centersB)/5*100000
+
+print(int(pxA), int(pyA))
+print(int(pxB), int(pyB))
